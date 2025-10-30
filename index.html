@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Sitio web responsivo con estética tecnológica, construido en un solo archivo con HTML5, CSS3 y JavaScript ES6." />
+  <title>TechNova — Soluciones Futuristas</title>
+  <style>
+    /*
+    =============================================
+    RESET + VARIABLES
+    =============================================
+    */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+    html, body { height: 100%; }
+    body { line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img, picture, video, canvas, svg { display: block; max-width: 100%; }
+    input, button, textarea, select { font: inherit; }
+    :root {
+      /* Paleta futurista */
+      --bg: #0b0f1a;             /* Azul/negro profundo */
+      --panel: rgba(16, 22, 37, 0.6); /* Panel translúcido */
+      --text: #e6f1ff;           /* Texto claro */
+      --muted: #a4b1c6;          /* Secundario */
+      --neon: #00e6ff;           /* Cian neón */
+      --accent: #7c4dff;         /* Púrpura */
+      --danger: #ff357a;         /* Magenta */
+      --ok: #20e3b2;             /* Verde aqua */
+      --shadow: 0 10px 30px rgba(0, 230, 255, 0.08);
+      --radius: 16px;
+      --radius-lg: 22px;
+      --container: min(1120px, 92vw);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      --border: 1px solid rgba(255,255,255,0.08);
+      --glass-blur: saturate(140%) blur(8px);
+    }
+
+    /*
+    =============================================
+    BASE
+    =============================================
+    */
+    body {
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(124, 77, 255, 0.22), transparent 60%),
+        radial-gradient(1000px 600px at 100% 10%, rgba(0, 230, 255, 0.14), transparent 60%),
+        linear-gradient(180deg, #0b0f1a, #091221);
+      background-attachment: fixed;
+    }
+
+    a { color: var(--neon); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: var(--container); margin: 0 auto; }
+
+    /* Accesibilidad: respetar reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+    }
+
+    /*
+    =============================================
+    CABECERA / NAV
+    =============================================
+    */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: var(--glass-blur);
+      background: linear-gradient(180deg, rgba(9,18,33,0.75), rgba(9,18,33,0.35));
+      border-bottom: var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.9rem 0;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand__logo { width: 34px; height: 34px; filter: drop-shadow(0 0 6px rgba(0,230,255,0.45)); }
+    .brand__title { font-weight: 700; letter-spacing: 0.4px; }
+
+    .nav__links {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .nav__links a {
+      padding: 0.55rem 0.9rem; border-radius: 999px;
+      border: 1px solid transparent; transition: 220ms ease;
+    }
+    .nav__links a:hover, .nav__links a:focus-visible {
+      border-color: rgba(0,230,255,0.35);
+      background: rgba(124,77,255,0.08);
+      outline: none;
+    }
+
+    .nav__toggle {
+      display: none; border: var(--border); background: transparent; color: var(--text);
+      padding: 0.55rem 0.7rem; border-radius: 12px; cursor: pointer;
+    }
+
+    /* Mobile nav */
+    @media (max-width: 800px) {
+      .nav__toggle { display: inline-flex; align-items: center; gap: 0.5rem; }
+      .nav__links { display: none; position: absolute; inset: 60px 1rem auto 1rem; flex-direction: column; padding: 0.8rem; border-radius: var(--radius);
+        background: linear-gradient(180deg, rgba(9,18,33,0.98), rgba(9,18,33,0.86)); border: var(--border); box-shadow: var(--shadow); }
+      .nav__links.is-open { display: flex; }
+      .nav__links a { width: 100%; }
+    }
+
+    /*
+    =============================================
+    HERO
+    =============================================
+    */
+    .hero { position: relative; overflow: clip; }
+    .hero__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; padding: 6vh 0 10vh; }
+    @media (max-width: 960px) {
+      .hero__grid { grid-template-columns: 1fr; padding: 5vh 0 8vh; }
+    }
+    .eyebrow { color: var(--neon); text-transform: uppercase; font-size: clamp(0.78rem, 0.6rem + 0.7vw, 0.95rem); letter-spacing: 0.2em; opacity: 0.9; }
+    .hero__title { font-size: clamp(2rem, 1.3rem + 3.5vw, 4rem); line-height: 1.1; font-weight: 800; text-wrap: balance; }
+    .hero__desc { color: var(--muted); margin-top: 1rem; font-size: clamp(1rem, 0.9rem + 0.3vw, 1.12rem); max-width: 56ch; }
+
+    .cta { display: flex; gap: 0.8rem; margin-top: 1.6rem; flex-wrap: wrap; }
+    .btn { position: relative; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.1rem; border-radius: 14px; cursor: pointer; transition: transform 160ms ease, box-shadow 160ms ease; border: 1px solid transparent; }
+    .btn--primary { background: linear-gradient(135deg, var(--neon), #4df5ff); color: #001217; box-shadow: 0 10px 26px rgba(0,230,255,0.28); font-weight: 700; }
+    .btn--ghost { border-color: rgba(255,255,255,0.12); color: var(--text); background: rgba(255,255,255,0.03); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,230,255,0.22); }
+
+    .hero__visual {
+      place-self: center; width: min(520px, 88%);
+      aspect-ratio: 1.1 / 1; border-radius: var(--radius-lg);
+      background: radial-gradient(120% 120% at 20% 0%, rgba(0,230,255,0.18), transparent 45%),
+                  radial-gradient(140% 120% at 100% 100%, rgba(124,77,255,0.22), transparent 45%),
+                  linear-gradient(145deg, #0c1730, #0a1021);
+      border: var(--border);
+      box-shadow: var(--shadow), inset 0 0 0 1px rgba(255,255,255,0.04);
+      position: relative; overflow: hidden;
+    }
+    /* Orbes animados decorativos */
+    .orb { position: absolute; border-radius: 999px; filter: blur(8px) drop-shadow(0 0 18px rgba(0,230,255,0.25)); opacity: 0.65; }
+    .orb--1 { width: 140px; height: 140px; background: radial-gradient(circle at 30% 30%, var(--neon), transparent 70%); top: 8%; left: 12%; animation: float 8s ease-in-out infinite; }
+    .orb--2 { width: 220px; height: 220px; background: radial-gradient(circle at 60% 60%, var(--accent), transparent 70%); bottom: -10%; right: -10%; animation: float 9.5s 0.3s ease-in-out infinite; }
+    .orb--3 { width: 90px; height: 90px; background: radial-gradient(circle at 40% 40%, var(--ok), transparent 70%); top: 48%; right: 22%; animation: float 7.6s 0.6s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0) translateX(0); } 50% { transform: translateY(-10px) translateX(6px); } }
+
+    /*
+    =============================================
+    FEATURES / SERVICIOS
+    =============================================
+    */
+    section { padding: clamp(3rem, 6vh, 5rem) 0; }
+    .section__head { display: grid; gap: 0.6rem; margin-bottom: 1.4rem; }
+    .section__title { font-size: clamp(1.6rem, 1rem + 2vw, 2.2rem); line-height: 1.15; }
+    .section__desc { color: var(--muted); max-width: 70ch; }
+
+    .grid {
+      display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      position: relative; overflow: hidden; border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: var(--border); padding: 1.2rem; isolation: isolate; transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(0,230,255,0.28); box-shadow: 0 18px 40px rgba(0, 230, 255, 0.10); }
+    .card__icon { width: 38px; height: 38px; margin-bottom: 0.6rem; filter: drop-shadow(0 0 10px rgba(0,230,255,0.35)); }
+    .card__title { font-weight: 700; margin-bottom: 0.35rem; letter-spacing: 0.2px; }
+    .card__text { color: var(--muted); font-size: 0.98rem; }
+
+    /* Brillo en hover */
+    .card::before { content: ""; position: absolute; inset: -1px; background: radial-gradient(400px 160px at var(--x, 50%) var(--y, 50%), rgba(0,230,255,0.16), transparent 40%); pointer-events: none; z-index: -1; }
+
+    /*
+    =============================================
+    FOOTER
+    =============================================
+    */
+    footer {
+      border-top: var(--border);
+      background: linear-gradient(0deg, rgba(9,18,33,0.8), rgba(9,18,33,0.4));
+    }
+    .footer__grid { display: grid; gap: 1.4rem; grid-template-columns: 1.5fr repeat(3, 1fr); padding: 2rem 0; }
+    .footer__title { font-weight: 700; margin-bottom: 0.6rem; }
+    .footer__col a { display: inline-block; padding: 0.25rem 0; color: var(--muted); }
+    .footer__col a:hover { color: var(--text); }
+    .copyright { color: var(--muted); padding: 1rem 0 2rem; font-size: 0.9rem; }
+    @media (max-width: 900px) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .footer__grid { grid-template-columns: 1fr; } }
+
+    /* Estados de foco visibles */
+    :focus-visible { outline: 2px dashed var(--neon); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <!-- =============================================
+       HEADER / NAV
+       ============================================= -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Principal">
+      <div class="brand">
+        <!-- Logotipo inline SVG (estética tecnológica) -->
+        <svg class="brand__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="#00e6ff"/>
+              <stop offset="100%" stop-color="#7c4dff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="28" fill="none" stroke="url(#g)" stroke-width="2"/>
+          <circle cx="32" cy="32" r="5" fill="#00e6ff"/>
+          <path d="M10 32h10m24 0h10M32 10v10m0 24v10" stroke="url(#g)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__title">TechNova</span>
+      </div>
+
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menú">
+        <!-- ícono hamburguesa -->
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        Menú
+      </button>
+
+      <nav class="nav__links" id="navMenu">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#acerca">Acerca</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =============================================
+       MAIN / HERO
+       ============================================= -->
+  <main id="inicio" class="hero">
+    <div class="container hero__grid">
+      <div>
+        <p class="eyebrow">Innovación • Rendimiento • Seguridad</p>
+        <h1 class="hero__title">Soluciones tecnológicas con <span style="color:var(--neon)">impacto real</span>.</h1>
+        <p class="hero__desc">Diseñamos plataformas, APIs y experiencias digitales de alto nivel con arquitectura moderna, rendimiento extremo y una estética que inspira confianza. Totalmente responsivo, accesible y listo para escalar.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#servicios" role="button">Explorar servicios
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 5l7 7-7 7v-4H4v-6h9V5z"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#contacto" role="button">Contáctanos
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 8V7l-3 2-2-1-7 5-4-2-2 1v1l2-1 4 2 7-5 2 1 3-2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Visual hero (decorativo) -->
+      <div class="hero__visual" aria-hidden="true">
+        <div class="orb orb--1"></div>
+        <div class="orb orb--2"></div>
+        <div class="orb orb--3"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =============================================
+       FEATURES / SERVICIOS
+       ============================================= -->
+  <section id="servicios">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Servicios que aceleran tu futuro</h2>
+        <p class="section__desc">Desde el prototipo hasta la producción: infraestructura cloud, desarrollo web full‑stack, experiencias móviles y seguridad avanzada. Todo con un enfoque <em>performance‑first</em> y DX impecable.</p>
+      </div>
+
+      <div class="grid" id="cards">
+        <!-- Card 1 -->
+        <article class="card" tabindex="0">
+          <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#grad1)" d="M3 4h18v2H3zm2 4h14v2H5zm-2 4h18v2H3zm2 4h14v2H5z"/>
+            <defs><linearGradient id="grad1" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#00e6ff"/><stop offset="100%" stop-color="#7c4dff"/></linearGradient></defs>
+          </svg>
+          <h3 class="card__title">Desarrollo Web</h3>
+          <p class="card__text">SPA/SSR, componentes accesibles, micro‑frontends y pipelines CI/CD. Rendimiento medible (Lighthouse, Core Web Vitals).</p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" tabindex="0">
+          <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#grad2)" d="M12 2l7 4v6c0 5-3.5 9.5-7 10-3.5-.5-7-5-7-10V6l7-4zm0 4.2L7 8v4c0 3.6 2.5 7 5 7s5-3.4 5-7V8l-5-1.8z"/>
+            <defs><linearGradient id="grad2" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#20e3b2"/><stop offset="100%" stop-color="#00e6ff"/></linearGradient></defs>
+          </svg>
+          <h3 class="card__title">Seguridad & DevSecOps</h3>
+          <p class="card__text">OWASP, escaneo SAST/DAST, hardening, secretos gestionados y <abbr title="Identity and Access Management">IAM</abbr> granular.</p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" tabindex="0">
+          <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#grad3)" d="M4 6h6v12H4zm10 0h6v12h-6z"/>
+            <defs><linearGradient id="grad3" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#7c4dff"/><stop offset="100%" stop-color="#00e6ff"/></linearGradient></defs>
+          </svg>
+          <h3 class="card__title">Cloud & APIs</h3>
+          <p class="card__text">Infra como código, contenedores, orquestación y APIs escalables (REST/GraphQL) con observabilidad end‑to‑end.</p>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card" tabindex="0">
+          <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#grad4)" d="M12 3l4 7H8l4-7zm0 18l-4-7h8l-4 7z"/>
+            <defs><linearGradient id="grad4" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ff357a"/><stop offset="100%" stop-color="#7c4dff"/></linearGradient></defs>
+          </svg>
+          <h3 class="card__title">IA Aplicada</h3>
+          <p class="card__text">Sistemas RAG, clasificación, extracción y asistentes a medida, con ética y privacidad por diseño.</p>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="card" tabindex="0">
+          <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#grad5)" d="M3 12l7-9 4 6 7-3-7 9-4-6-7 3z"/>
+            <defs><linearGradient id="grad5" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#00e6ff"/><stop offset="100%" stop-color="#20e3b2"/></linearGradient></defs>
+          </svg>
+          <h3 class="card__title">UX & Motion</h3>
+          <p class="card__text">Interacciones micro‑animadas, accesibilidad real y diseño centrado en tareas para conversiones claras.</p>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="card" tabindex="0">
+          <svg class="card__icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="url(#grad6)" d="M3 13h8V3h2v10h8v2h-8v8h-2v-8H3z"/>
+            <defs><linearGradient id="grad6" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#7c4dff"/><stop offset="100%" stop-color="#20e3b2"/></linearGradient></defs>
+          </svg>
+          <h3 class="card__title">Data & Analytics</h3>
+          <p class="card__text">Instrumentación, dashboards y métricas accionables con privacidad, cumplimiento y calidad de datos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       CONTACTO / CTA SECUNDARIA
+       ============================================= -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Construyamos algo extraordinario</h2>
+        <p class="section__desc">¿Listo para la siguiente versión de tu producto o proceso? Escríbenos y agenda una demo técnica.</p>
+      </div>
+      <div class="card" style="padding:1.4rem; display:grid; gap:0.8rem;">
+        <form onsubmit="event.preventDefault(); alert('¡Gracias! Nos pondremos en contacto pronto.');" aria-label="Formulario de contacto">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.8rem;">
+            <label>
+              <span style="display:block; color:var(--muted); font-size:0.9rem;">Nombre</span>
+              <input type="text" required placeholder="Tu nombre" style="width:100%; padding:0.8rem; border-radius:10px; border: var(--border); background:rgba(255,255,255,0.02); color:var(--text);" />
+            </label>
+            <label>
+              <span style="display:block; color:var(--muted); font-size:0.9rem;">Email</span>
+              <input type="email" required placeholder="nombre@correo.com" style="width:100%; padding:0.8rem; border-radius:10px; border: var(--border); background:rgba(255,255,255,0.02); color:var(--text);" />
+            </label>
+          </div>
+          <label>
+            <span style="display:block; color:var(--muted); font-size:0.9rem; margin-top:0.6rem;">Mensaje</span>
+            <textarea required rows="4" placeholder="¿En qué podemos ayudarte?" style="width:100%; padding:0.8rem; border-radius:10px; border: var(--border); background:rgba(255,255,255,0.02); color:var(--text);"></textarea>
+          </label>
+          <div class="cta" style="margin-top:1rem;">
+            <button class="btn btn--primary" type="submit">Enviar mensaje</button>
+            <a class="btn btn--ghost" href="#acerca">Ver más</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       ACERCA (breve)
+       ============================================= -->
+  <section id="acerca">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Acerca de TechNova</h2>
+        <p class="section__desc">Somos un equipo obsesionado con la calidad técnica y la experiencia de usuario. Adoptamos estándares abiertos, automatización y buenas prácticas para entregar software mantenible y veloz.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer>
+    <div class="container footer__grid" role="contentinfo">
+      <div class="footer__col">
+        <div class="brand" aria-label="TechNova">
+          <svg class="brand__logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#00e6ff" stroke-width="2"/><circle cx="32" cy="32" r="5" fill="#00e6ff"/></svg>
+          <span class="brand__title">TechNova</span>
+        </div>
+        <p class="section__desc" style="margin-top:0.6rem;">Tecnología con estética: construimos experiencias que rinden, escalan y encantan.</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__title">Compañía</p>
+        <a href="#acerca">Acerca</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__title">Recursos</p>
+        <a href="#inicio">Inicio</a>
+        <a href="#">Blog</a>
+        <a href="#">Casos de éxito</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__title">Social</p>
+        <a href="#" aria-label="Twitter">Twitter</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="GitHub">GitHub</a>
+      </div>
+    </div>
+    <div class="container copyright">© <span id="year"></span> TechNova. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    // =====================================================
+    // UTILIDAD: Año dinámico en footer
+    // =====================================================
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // =====================================================
+    // NAV RESPONSIVO: Toggle menú en móviles
+    // =====================================================
+    const navToggle = document.getElementById('navToggle');
+    const navMenu   = document.getElementById('navMenu');
+
+    navToggle?.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+      navToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+    });
+
+    // Cerrar menú al seleccionar un enlace (mejor UX)
+    navMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      if (navMenu.classList.contains('is-open')) {
+        navMenu.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    }));
+
+    // =====================================================
+    // EFECTO: Brillo sigue al cursor en las cards
+    // =====================================================
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; // posición dentro de la card
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--x', x + 'px');
+        card.style.setProperty('--y', y + 'px');
+      });
+    });
+
+    // =====================================================
+    // ANIMACIÓN EN ENTRADA: Revelar secciones al hacer scroll
+    // (IntersectionObserver + clases utilitarias)
+    // =====================================================
+    const revealTargets = document.querySelectorAll('section .container, .hero__grid > *');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.animate([
+            { opacity: 0, transform: 'translateY(12px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(el => observer.observe(el));
+
+    // =====================================================
+    // SUAVIZADO DE SCROLL para anclas internas
+    // =====================================================
+    const internalLinks = document.querySelectorAll('a[href^="#"]');
+    internalLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href');
+        const target = document.querySelector(id);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
